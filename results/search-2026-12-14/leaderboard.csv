@@ -1,0 +1,27 @@
+file,tables,on_time,beats_record_by_min,median_nycmodel,start,start_station,end_station,end_time,on_time_s
+out/search/runs/r267582.txt,tab/k4,23:02:00,-315.2,24:39:24,06:11,Kensington (Olympia),Heathrow Terminal 5,05:13,82920
+out/search/runs/r267583.txt,tab/s0,18:27:00,-40.2,26:36:48,04:58,Hatton Cross,Richmond,23:25,66420
+out/search/runs/r267584.txt,tab/s0,18:17:00,-30.2,25:41:20,04:58,Hatton Cross,Richmond,23:15,65820
+out/search/runs/r267585.txt,tab/s0,18:22:00,-35.2,26:02:25,06:22,Kensington (Olympia),Upminster,00:44,66120
+out/search/runs/r267586.txt,tab/s0,18:18:00,-31.2,25:29:59,05:49,Richmond,Watford,00:07,65880
+out/search/runs/r267587.txt,tab/k4,23:44:00,-357.2,25:00:46,06:22,Kensington (Olympia),Heathrow Terminal 5,06:06,85440
+out/search/runs/r267588.txt,tab/k4,23:58:00,-371.2,25:34:10,06:22,Kensington (Olympia),Heathrow Terminal 5,06:20,86280
+out/search/runs/r267589.txt,tab/k4,23:48:00,-361.2,24:34:55,05:38,West Ruislip,Chalfont & Latimer,05:26,85680
+out/search/runs/r267590.txt,tab/s0,18:16:00,-29.2,26:20:35,06:18,Cockfosters,Upminster,00:34,65760
+out/search/runs/r267591.txt,tab/s0,18:37:00,-50.2,26:51:37,04:58,Hatton Cross,Richmond,23:35,67020
+out/search/runs/r267592.txt,tab/k4,24:36:00,-409.2,26:39:27,06:34,North Acton,Heathrow Terminal 5,07:06,88560
+out/search/runs/r267593.txt,tab/s0,18:15:00,-28.2,37:18:24,06:25,Stockwell (northern),Upminster,00:40,65700
+out/search/runs/r267594.txt,tab/k4,23:18:00,-331.2,26:02:08,05:49,Richmond,Heathrow Terminals 2 & 3,05:07,83880
+out/search/runs/r267595.txt,tab/s0,18:17:00,-30.2,37:53:14,04:58,Hatton Cross,Richmond,23:15,65820
+out/search/runs/r267596.txt,tab/k4,23:55:00,-368.2,26:06:22,06:11,Kensington (Olympia),Heathrow Terminal 5,06:06,86100
+out/search/runs/r267597.txt,tab/s0,18:26:00,-39.2,37:06:49,05:58,Heathrow Terminal 5,Upminster,00:24,66360
+out/search/runs/r267598.txt,tab/s0,18:22:00,-35.2,37:53:54,05:58,Heathrow Terminal 5,Upminster,00:20,66120
+out/search/runs/r267599.txt,tab/s0,18:12:00,-25.2,26:57:03,05:58,Heathrow Terminal 5,Upminster,00:10,65520
+out/search/runs/r277272.txt,tab/s0,18:22:00,-35.2,25:31:40,05:58,Heathrow Terminal 5,Upminster,00:20,66120
+out/search/runs/r277273.txt,tab/s0,19:02:00,-75.2,38:41:08,05:43,Amersham,Chesham,00:45,68520
+out/search/runs/r277274.txt,tab/k4,24:06:00,-379.2,29:59:37,06:31,Brixton,Upminster,06:36,86760
+out/search/runs/r277275.txt,tab/k4,23:28:00,-341.2,25:18:03,05:58,Heathrow Terminal 5,Chalfont & Latimer,05:26,84480
+out/search/runs/r277276.txt,tab/k4,24:06:00,-379.2,25:52:41,06:38,Richmond,Upminster,06:36,86760
+out/search/runs/r277277.txt,tab/s0,18:22:00,-35.2,25:55:19,05:58,Heathrow Terminal 5,Upminster,00:20,66120
+out/search/runs/r277278.txt,tab/s0,18:09:00,-22.2,29:15:02,06:31,Upminster,Chalfont & Latimer,00:39,65340
+out/search/runs/r277279.txt,tab/s0,18:31:00,-44.2,25:09:51,05:49,Richmond,Upminster,00:20,66660
