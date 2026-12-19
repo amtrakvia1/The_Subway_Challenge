@@ -1,0 +1,16 @@
+2026-12-19 03:55:46 search start: 4.0 h, 2 jobs, 900 s per job, refining from seeds/L_51.txt results/search-2026-12-14/r277278.txt results/search-2026-12-14/r267599.txt
+2026-12-19 03:55:46 r652547.txt start from results/search-2026-12-14/r277278.txt, T0 20
+2026-12-19 03:55:46 r652548.txt start from results/search-2026-12-14/r267599.txt, T0 10
+2026-12-19 04:10:58 r652547.txt [tab/s0] on time 18:09:00 (record +22.2 min) | best so far 18:09:00
+2026-12-19 04:11:01 r652548.txt [tab/s0] on time 18:12:00 (record +25.2 min) | best so far 18:09:00
+2026-12-19 04:11:01 r652549.txt start from seeds/L_51.txt, T0 10
+2026-12-19 04:11:01 r652550.txt start from results/search-2026-12-14/r277278.txt, T0 40
+2026-12-19 04:26:13 r652549.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 18:02:00
+2026-12-19 04:26:15 r652550.txt [tab/s0] on time 18:09:00 (record +22.2 min) | best so far 18:02:00
+2026-12-19 04:26:15 r652551.txt start from out/search/runs/r652549.txt, T0 20
+2026-12-19 04:26:15 r652552.txt start from seeds/L_51.txt, T0 40
+2026-12-19 04:41:27 r652551.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 18:02:00
+2026-12-19 04:41:30 r652552.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 18:02:00
+2026-12-19 04:41:30 r652553.txt start from out/search/runs/r652551.txt, T0 10
+2026-12-19 04:41:30 r652554.txt start from out/search/runs/r652549.txt, T0 10
+Terminated

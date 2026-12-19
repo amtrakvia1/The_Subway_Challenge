@@ -1,0 +1,50 @@
+2026-12-19 04:50:40 search start: 3.1 h, 2 jobs, 900 s per job, refining from seeds/L_51.txt results/search-2026-12-14/r277278.txt results/search-2026-12-14/r267599.txt
+2026-12-19 04:50:40 r655841.txt start from results/search-2026-12-14/r277278.txt, T0 40
+2026-12-19 04:50:40 r655842.txt start from results/search-2026-12-14/r277278.txt, T0 80
+2026-12-19 05:05:52 r655841.txt [tab/s0] on time 18:09:00 (record +22.2 min) | best so far 18:02:00
+2026-12-19 05:05:54 r655842.txt [tab/s0] on time 18:09:00 (record +22.2 min) | best so far 18:02:00
+2026-12-19 05:05:54 r655843.txt start from results/search-2026-12-14/r267599.txt, T0 80
+2026-12-19 05:05:54 r655844.txt start from out/search/runs/r652549.txt, T0 40
+2026-12-19 05:21:07 r655843.txt [tab/s0] on time 18:12:00 (record +25.2 min) | best so far 18:02:00
+2026-12-19 05:21:09 r655844.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 18:02:00
+2026-12-19 05:21:09 r655845.txt start from out/search/runs/r652549.txt, T0 160
+2026-12-19 05:21:09 r655846.txt start from out/search/runs/r652549.txt, T0 40
+2026-12-19 05:36:22 r655845.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 18:02:00
+2026-12-19 05:36:24 r655846.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 18:02:00
+2026-12-19 05:36:24 r655847.txt start from out/search/runs/r652549.txt, T0 40
+2026-12-19 05:36:24 r655848.txt start from seeds/L_51.txt, T0 40
+2026-12-19 05:51:36 r655847.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 18:02:00
+2026-12-19 05:51:39 r655848.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 18:02:00
+2026-12-19 05:51:39 r655849.txt start from out/search/runs/r652547.txt, T0 80
+2026-12-19 05:51:39 r655850.txt start from seeds/L_51.txt, T0 160
+2026-12-19 06:06:51 r655849.txt [tab/s0] on time 18:09:00 (record +22.2 min) | best so far 18:02:00
+2026-12-19 06:06:53 r655850.txt [tab/s0] on time 17:45:00 (record -1.8 min) | best so far 17:45:00
+2026-12-19 06:06:53 r655851.txt start from out/search/runs/r655850.txt, T0 40
+2026-12-19 06:06:53 r655852.txt start from out/search/runs/r652549.txt, T0 80
+2026-12-19 06:22:05 r655851.txt [tab/s0] on time 17:45:00 (record -1.8 min) | best so far 17:45:00
+2026-12-19 06:22:08 r655852.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 17:45:00
+2026-12-19 06:22:08 r655853.txt start from out/search/runs/r655850.txt, T0 160
+2026-12-19 06:22:08 r655854.txt start from seeds/L_51.txt, T0 40
+2026-12-19 06:37:20 r655853.txt [tab/s0] on time 17:45:00 (record -1.8 min) | best so far 17:45:00
+2026-12-19 06:37:22 r655854.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 17:45:00
+2026-12-19 06:37:22 r655855.txt start from out/search/runs/r652548.txt, T0 160
+2026-12-19 06:37:22 r655856.txt start from results/search-2026-12-14/r277278.txt, T0 40
+2026-12-19 06:52:35 r655855.txt [tab/s0] on time 18:12:00 (record +25.2 min) | best so far 17:45:00
+2026-12-19 06:52:37 r655856.txt [tab/s0] on time 18:09:00 (record +22.2 min) | best so far 17:45:00
+2026-12-19 06:52:37 r655857.txt start from seeds/L_51.txt, T0 40
+2026-12-19 06:52:37 r655858.txt start from out/search/runs/r655850.txt, T0 160
+2026-12-19 07:07:50 r655857.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 17:45:00
+2026-12-19 07:07:52 r655858.txt [tab/s0] on time 17:45:00 (record -1.8 min) | best so far 17:45:00
+2026-12-19 07:07:52 r655859.txt start from results/search-2026-12-14/r267599.txt, T0 80
+2026-12-19 07:07:52 r655860.txt start from results/search-2026-12-14/r267599.txt, T0 40
+2026-12-19 07:23:04 r655859.txt [tab/s0] on time 18:12:00 (record +25.2 min) | best so far 17:45:00
+2026-12-19 07:23:07 r655860.txt [tab/s0] on time 18:12:00 (record +25.2 min) | best so far 17:45:00
+2026-12-19 07:23:07 r655861.txt start from out/search/runs/r652547.txt, T0 160
+2026-12-19 07:23:07 r655862.txt start from results/search-2026-12-14/r267599.txt, T0 160
+2026-12-19 07:38:19 r655861.txt [tab/s0] on time 18:09:00 (record +22.2 min) | best so far 17:45:00
+2026-12-19 07:38:21 r655862.txt [tab/s0] on time 18:12:00 (record +25.2 min) | best so far 17:45:00
+2026-12-19 07:38:21 r655863.txt start from seeds/L_51.txt, T0 40
+2026-12-19 07:38:21 r655864.txt start from seeds/L_51.txt, T0 40
+2026-12-19 07:53:33 r655863.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 17:45:00
+2026-12-19 07:53:36 r655864.txt [tab/s0] on time 18:02:00 (record +15.2 min) | best so far 17:45:00
+2026-12-19 07:53:36 search end. leaderboard: out/search/leaderboard.csv

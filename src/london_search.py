@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Long unattended London route search. Keeps JOBS solvers busy until the deadline; scores each route; keeps a leaderboard.
-usage: london_search.py --hours 4 [--jobs N] [--secs 900]
+usage: london_search.py --hours 4 [--jobs N] [--secs 900] [--init route.txt ...]
 Jobs: 70% on tab/s0 (no margin), 30% on tab/k4 (2 min margin on every change); start between 04:45 and 06:30.
+Refine mode (--init): every job runs on tab/s0 and starts from one route picked at random from the --init files plus the
+leaderboard's 5 best distinct on-time durations (so improvements compound without the pool filling with copies of one route).
+rrt threshold T0 is random in {40, 80, 160} ticks (20-80 min of wandering above the best), reheats to T0/2, 120 s cycles:
+small thresholds (10-40, 60 s cycles) never left the 18:02 basin in 6 jobs on 19 Dec.
 Leaderboard (out/search/leaderboard.csv) is sorted by on-time duration. 'median' uses the NEW YORK delay model as a
 stand-in until London delay data exists, so treat it as a rough robustness signal only."""
 import argparse, os, json, time, random, subprocess, csv, shutil, glob
 import numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument('--hours', type=float, default=4); ap.add_argument('--jobs', type=int, default=os.cpu_count() or 2)
-ap.add_argument('--secs', type=int, default=900); a = ap.parse_args()
+ap.add_argument('--secs', type=int, default=900)
+ap.add_argument('--init', nargs='*', default=[]); a = ap.parse_args()
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = 'out/search'; os.makedirs(OUT + '/runs', exist_ok=True); os.makedirs(OUT + '/top', exist_ok=True)
 REC = 17 * 3600 + 46 * 60 + 48; LB = OUT + '/leaderboard.csv'
@@ -41,11 +46,19 @@ def score(f, tab):
             if os.path.exists(src): shutil.copy(src, OUT + '/top/' + os.path.basename(src))
     return row
 deadline = time.time() + a.hours * 3600; seed = int(time.time()) % 1000000; running = []
-log('search start: %.1f h, %d jobs, %d s per job' % (a.hours, a.jobs, a.secs))
+log('search start: %.1f h, %d jobs, %d s per job%s' % (a.hours, a.jobs, a.secs, ', refining from ' + ' '.join(a.init) if a.init else ''))
 while True:
     while len(running) < a.jobs and time.time() + a.secs < deadline:
-        seed += 1; tab = 'tab/s0' if random.random() < 0.7 else 'tab/k4'; f = '%s/runs/r%06d.txt' % (OUT, seed)
-        p = subprocess.Popen(['./bin/solve', 'data', tab, str(a.secs), str(seed), f, 'static', '40', '1', '60', '30', '-1', '0', '570', '780'],
+        seed += 1; f = '%s/runs/r%06d.txt' % (OUT, seed)
+        if a.init:
+            seen, pool = set(), []
+            for r in board():
+                if r['on_time_s'] not in seen and len(pool) < 5: seen.add(r['on_time_s']); pool.append(r['file'])
+            tab = 'tab/s0'; init = random.choice(a.init + pool); T0 = random.choice([40, 80, 160]); cyc, Tr = '120', str(T0 // 2); T0 = str(T0)
+            log('%s start from %s, T0 %s' % (os.path.basename(f), init, T0))
+        else:
+            tab = 'tab/s0' if random.random() < 0.7 else 'tab/k4'; init = 'static'; T0, cyc, Tr = '40', '60', '30'
+        p = subprocess.Popen(['./bin/solve', 'data', tab, str(a.secs), str(seed), f, init, T0, '1', cyc, Tr, '-1', '0', '570', '780'],
                              env={**os.environ, 'ACCEPT': 'rrt', 'SHARED_TABLES': '1'}, stdout=subprocess.DEVNULL, stderr=open(f[:-4] + '.log', 'w'))
         running.append((p, f, tab))
     if not running: break
