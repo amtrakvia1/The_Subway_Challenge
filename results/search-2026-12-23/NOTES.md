@@ -15,3 +15,14 @@ Table fix (src/tables.cpp): targeted margins (tables mode -2, SLACKMAP) now also
 Kensington Olympia decides the weekday route: trains only 05:49-07:20 and ~19:59-20:40. Missing the 07:20 and
 re-planning everything after it finishes ~7 h late (the evening trains do not fit back into the day).
 The record (10 Aug 2024) was set on a Saturday, when Olympia has trains all day -> next: Saturday timetable.
+
+## Follow-up (24 Dec)
+* Smaller Olympia margins, refining from e_202 with END_BY=23:15: 3 min (koy_slack_6) and 5 min (koy_slack_10) both
+  end in overnight-wrap routes (24:06). On weekdays the 07:20 is reachable only by arriving at the last moment; a safe
+  Olympia costs about an hour (e_242, 18:47).
+* Saturday attempt blocked for now: on 24 Dec the TfL API serves the Christmas timetable (7 of 11 lines have only a
+  special "Daily" schedule, no Saturday or weekday). Re-fetch after the holiday service ends (early January):
+    TFL_APP_KEY=... ALL_STATIONS=1 python3 src/fetch_tfl.py raw_all     (LINES=a,b to split across processes)
+    SERVICE=saturday python3 src/convert_tfl.py raw_all gtfs_sat
+  Check first that the files' schedules include 'Saturday (also Good Friday)' / 'Saturdays and Public Holidays'.
+  Keep a compressed copy of raw_all this time (the Dec 14 raw download was lost with a workspace reset).

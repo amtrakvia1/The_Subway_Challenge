@@ -18,7 +18,9 @@ import sys, os, json, glob, collections, math
 
 raw, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
-WEEKDAY = ('Monday - Thursday', 'Monday - Friday', 'Mondays', 'Friday')   # Friday: after-midnight Night Tube trips dropped
+WEEKDAY = ('Monday - Thursday', 'Monday - Friday', 'Mondays', 'Friday')
+if os.environ.get('SERVICE') == 'saturday':
+    WEEKDAY = ('Saturday (also Good Friday)', 'Saturdays and Public Holidays', 'Saturday')   # Friday: after-midnight Night Tube trips dropped
 
 info = {}                                   # stop id -> (name, lat, lon, hub)
 for f in glob.glob(raw + '/seq_*.json') + glob.glob(raw + '/tt_*.json'):

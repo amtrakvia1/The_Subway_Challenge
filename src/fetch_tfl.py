@@ -19,6 +19,7 @@ def get(path, fn):
         time.sleep(10 * (attempt + 1))
     print('FAILED', path, code); return None
 lines = [l['id'] for l in get('/Line/Mode/tube', 'lines.json')]
+if os.environ.get('LINES'): lines = [l for l in lines if l in os.environ['LINES'].split(',')]
 for ln in lines:
     origins = set()
     for d in ('outbound', 'inbound'):
