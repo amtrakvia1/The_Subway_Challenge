@@ -91,7 +91,12 @@ struct Solver {
     if (!okEnd.empty() && !okEnd[seq.back()]) p += 2880;
     return p;
   }
+  // Soft finishing deadline (env END_BY=HH:MM, LATE_W=weight): each tick the route finishes after END_BY costs LATE_W extra
+  // ticks. Finishing well before last trains turns a missed connection late in the day into minutes instead of a night.
+  int endBy = -1; double lateW = 3;
+  inline int latePen(int t0, int d) const { if (endBy < 0 || d >= BAD) return 0; int e = t0 % NT + d; return e > endBy ? (int)((e - endBy) * lateW) : 0; }
   inline int eval(const std::vector<int>& seq, int t0) const {
+    if (endBy >= 0 && casc <= 0) { int d = evalPlain(seq, t0); return d >= BAD ? BAD : d + endPen(seq) + latePen(t0, d); }
     if (casc > 0) { int c = evalCascade(seq, t0); return c >= BAD ? BAD : c + endPen(seq); }
     return evalPlain(seq, t0) + endPen(seq);
   }
@@ -180,6 +185,8 @@ int main(int argc, char** argv) {
     pr.second->assign(NA, 0); std::stringstream ss(getenv(pr.first)); std::string tok;
     while (std::getline(ss, tok, ',')) if (!tok.empty()) (*pr.second)[atoi(tok.c_str())] = 1;
     fprintf(stderr, "%s set\n", pr.first); }
+  if (getenv("END_BY")) { int hh, mm; sscanf(getenv("END_BY"), "%d:%d", &hh, &mm); s.endBy = (hh * 3600 + mm * 60) / n.TICK;
+    if (getenv("LATE_W")) s.lateW = atof(getenv("LATE_W")); fprintf(stderr, "finish by %02d:%02d (weight %.1f)\n", hh, mm, s.lateW); }
   if (getenv("CASCADE")) { s.casc = atof(getenv("CASCADE")); fprintf(stderr, "cascade weight %.2f\n", s.casc); }
   if (getenv("PEN")) { s.lam = atof(getenv("PEN")); fprintf(stderr, "delay penalty weight %.2f\n", s.lam); }
   std::mt19937 rng(seed);
@@ -387,7 +394,7 @@ int main(int argc, char** argv) {
     }
     int stop;
     int c = (s.casc > 0) ? s.eval(cs, ct0) : s.evalInc(cs, ct0, tt, t0, f, l, ct, stop, cp, ccp);
-    if (s.casc <= 0 && c < Solver::BAD) c += s.endPen(cs);
+    if (s.casc <= 0 && c < Solver::BAD) { c += s.endPen(cs); c += s.latePen(ct0, c); }
     if (s.casc > 0) stop = f - 1;
     // acceptance: Metropolis, or (ACCEPT=rrt) record-to-record travel where T is a threshold in ticks above the best:
     // bounded wandering, but still able to step over a missed-train cliff

@@ -4,3 +4,10 @@ data/
 gtfs_lu2/
 out/
 __pycache__/
+gtfs_b/
+data_b/
+tab_b/
+gtfs_sat/
+data_sat/
+raw_all/
+raw_sat/

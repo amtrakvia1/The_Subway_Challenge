@@ -143,8 +143,10 @@ int main(int argc, char** argv) {
           if (u < x) x = u;
         }
       }
-      int sl = da.start_p % 2;
-      for (int t = 0; t < NT; t++) { int v = f(t, 0, sl) - t; A[(size_t)ai * NT + t] = v >= 65535 ? 65535 : (uint16_t)v; }
+      int sl0 = da.start_p % 2;
+      // targeted margins also apply to the first boarding of a segment: at the start platform at t, you can only take
+      // trains leaving at t + margin or later
+      for (int t = 0; t < NT; t++) { int m0 = sl[(size_t)da.start_p * NT + t]; int v = f(t + m0, 0, sl0) - t; A[(size_t)ai * NT + t] = v >= 65535 ? 65535 : (uint16_t)v; }
     }
   }
   { FILE* f = fopen((out + "_A.bin").c_str(), "wb"); fwrite(A.data(), 2, A.size(), f); fclose(f); }
